@@ -2,7 +2,7 @@ import type { Product } from "@/interfaces/Product.interface";
 import { createContext, useEffect, useState, type PropsWithChildren } from "react";
 
 
-interface Props {
+interface ProductsProps {
     // state
     cartProduct: Product[];
     totalCartProducts: number;
@@ -10,10 +10,11 @@ interface Props {
 
     // Methods
     addProductToCart: (product: Product) => void;
+    removingProductFromCart: (product: Product) => void;
 }
 
 
-export const ProductContext = createContext<Props|null>(null);
+export const ProductContext = createContext<ProductsProps>({} as ProductsProps);
 
 const getProductsFromLocalStorage = ():Product[] => {
     const products = localStorage.getItem("productos");
@@ -38,6 +39,11 @@ export const ProductsProvider = ( { children }:PropsWithChildren ) => {
 
     }
 
+    const removingProductFromCart = (product: Product) => {
+      const updateCartProducts = cartProducts.filter( p => p.id !== product.id)
+      setCartProducts(updateCartProducts)
+    }
+
     useEffect(() => {
         localStorage.setItem("productos", JSON.stringify( cartProducts ))
 
@@ -50,7 +56,8 @@ export const ProductsProvider = ( { children }:PropsWithChildren ) => {
             totalCartProducts: cartProducts.length,
 
             //Methods
-            addProductToCart: addProductToCart
+            addProductToCart: addProductToCart,
+            removingProductFromCart: removingProductFromCart
         }}>
             {children}
         </ProductContext>

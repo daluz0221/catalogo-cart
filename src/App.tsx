@@ -3,6 +3,8 @@ import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 import { ProductsProvider } from './context/ProductsProvider'
+import { General } from './layouts/General'
+import { Catalogo } from './components/Catalogo'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -10,8 +12,10 @@ function App() {
   return (
     <>
     <ProductsProvider>
+      <General>
 
-      <h1>Hola mundo</h1>
+      <Catalogo />
+      </General>
     </ProductsProvider>
     </>
   )
